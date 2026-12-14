@@ -38,6 +38,8 @@ pi install git:github.com/YuaZer/pi-win-pty-guard
 
 在可复现的路径中，[pi-openai-codex-compat 的命令渲染器](https://github.com/2h2d-co/pi-openai-codex-compat/blob/v0.0.44/extensions/openai-codex-compat/command-render.ts) 将 `exec_command`（`tty: true`）捕获的文本直接用于显示。即使最终结果折叠了第一行，**第一次流式刷新就可能已经改变了外层终端**。普通的非 PTY 命令不一定会触发。原生 Pi 在正常模式启动时也不会无故切换输入协议；但如果启动时已经继承了这种模式，禁用扩展的 `pi -ne` 同样会受影响。
 
+上游跟踪：[earendil-works/pi#13115](https://github.com/earendil-works/pi/issues/13115)。这个报告用禁用所有扩展的 Pi 验证了**继承错误输入模式**的问题，和第三方渲染器**触发模式切换**是两个不同环节。
+
 ## 扩展做了什么？
 
 1. **预防。** 包装 `exec_command`、`write_stdin`、`shell_command` 的现有渲染器。过滤显示副本里的改标题、切换模式、移动光标和清屏等指令，保留常见的数字 SGR 颜色、中文、制表符和换行。流式输出、展开结果、重载历史都经过同一处理。

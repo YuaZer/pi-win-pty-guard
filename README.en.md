@@ -32,6 +32,8 @@ The tab title and the keyboard are two separate effects of replaying the same ch
 
 Pi's editor does not treat those records as normal keys. Renaming the tab does not change the input protocol. A single partial update is enough to cause this, even when the final preview no longer contains the first line. This was first observed in a JetBrains terminal, not on every PowerShell invocation. Stock Pi starts normally in a clean terminal but can also inherit the wrong mode from its parent.
 
+Upstream report: [earendil-works/pi#13115](https://github.com/earendil-works/pi/issues/13115) isolates the inherited-mode problem in `pi -ne`, separately from the third-party renderer that triggered the original switch.
+
 ## Behavior and limits
 
 - Wraps the existing renderers for `exec_command`, `write_stdin` and `shell_command`. Removes terminal controls from display copies of calls, streamed results and restored history. Preserves common numeric SGR colors, Unicode, tabs and line breaks.
