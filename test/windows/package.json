@@ -1,0 +1,10 @@
+{
+  "name": "pi-win-pty-guard-conpty-test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "node-pty": "1.2.0-beta.19",
+    "pi-openai-codex-compat": "0.0.44"
+  }
+}

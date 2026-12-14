@@ -1,0 +1,21 @@
+{
+  "name": "pi-win-pty-guard",
+  "version": "1.0.0",
+  "description": "Keep Windows ConPTY output from changing Pi's terminal title and breaking Backspace and Enter.",
+  "license": "MIT",
+  "author": "YuaZer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YuaZer/pi-win-pty-guard.git"
+  },
+  "keywords": ["pi-package", "pi-extension", "windows", "conpty", "powershell"],
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "files": ["win-pty-guard.ts", "README.en.md"],
+  "pi": { "extensions": ["./win-pty-guard.ts"] },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*" },
+  "scripts": {
+    "test": "node --test test/renderer.test.mjs",
+    "test:windows": "node test/windows/verify.mjs"
+  }
+}
